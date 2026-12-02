@@ -2,7 +2,7 @@ name: Scanners
 
 on:
   schedule:
-    - cron: '23 */3 * * *'   # SSTP
+    - cron: '23 */3 * * *'    # SSTP
     - cron: '41 1-23/3 * * *' # L2TP
     - cron: '32 2-23/3 * * *' # OpenVPN
   workflow_dispatch:
@@ -39,6 +39,7 @@ jobs:
         run: node scripts/ovpn.mjs
 
       - name: Commit results
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
